@@ -34,8 +34,13 @@ serve:
     @echo "Starting services ..."
     @DEFAULT_URI="https://{{_CADDY_BASE_URL}}" parallel --tagstring "{{_CTAG_STR}}" --line-buffer just ::: _caddy_info _caddy _symfony-serve sass-watcher
 
+prepare-test-db:
+    @echo "Clearing test database"
+    bin/console --env=test doctrine:schema:drop --full-database --force
+    bin/console --env=test doctrine:migrations:migrate --no-interaction
+
 # Run all test cases
-test:
+test: prepare-test-db
     @echo "Running PHPUnit"
     bin/phpunit
 
