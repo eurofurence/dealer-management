@@ -5,3 +5,16 @@ $primary: #005953;
 
 @import "../../vendor/twbs/bootstrap/scss/bootstrap";
 
+// Add required asterisk to form labels
+form label.required:before {
+    content: '*';
+    float:right;
+    font-weight: bold;
+    margin-left: 0.25rem;
+    color: var(--bs-form-invalid-color);
+}
+
+.no-required-asterisk label.required:before {
+    content: '';
+    display: none;
+}
