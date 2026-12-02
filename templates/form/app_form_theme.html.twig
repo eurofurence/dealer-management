@@ -1,0 +1,48 @@
+{% extends 'bootstrap_5_layout.html.twig' %}
+
+{% macro app_collection_child_row(child) %}
+    {%- set row_attr = child.row_attr|default([]) %}
+    {%- set row_class = child.row_class|default(row_attr.class|default('mb-3 input-group')|trim) -%}
+    <fieldset{% with {attr: row_attr|merge({class: row_class})} %}{{ block('attributes') }}{% endwith %}>
+        {%- if 'form-floating' in row_class -%}
+            {{- form_widget(child) -}}
+            {{- form_label(child) -}}
+        {%- else -%}
+            {{- form_label(child) -}}
+            {{- form_widget(child) -}}
+        {%- endif -%}
+        {%- if child.parent.vars.allow_delete %}
+        <button type="button" class="btn btn-outline-danger" {{ stimulus_action('app-form-collection', 'remove') }}">Remove</button>
+        {% endif %}
+        {{- form_help(child) -}}
+        {{- form_errors(child) -}}
+    </fieldset>
+{% endmacro %}
+
+{% block app_collection_widget %}
+    <fieldset {% with { attr: attr } %}{{ block('widget_attributes') }}{% endwith -%}
+        {% if prototype is defined %}
+        {{ stimulus_controller('app-form-collection') }}
+        data-app-form-collection-prototype-value="{{ _self.app_collection_child_row(prototype)|e('html') }}"
+        data-app-form-collection-index-value="{{ form.children|length }}"
+        data-app-form-collection-name-value="{{ prototype.vars.name|default('__name__') }}"
+        {% endif %}>
+        <div {{ stimulus_target('app-form-collection', 'children') }}>
+            {% for child in form.children %}
+                {{ _self.app_collection_child_row(child) }}
+            {% endfor %}
+        </div>
+        {% if allow_add %}
+        <button type="button" class="btn btn-outline-success" {{ stimulus_action('app-form-collection', 'add') }}>Add</button>
+        {% endif %}
+    </fieldset>
+{% endblock %}
+
+{% block app_collection_row %}
+    <div{% with { attr: row_attr } %}{{ block('attributes') }}{% endwith %}>
+        {{ form_label(form) }}
+        {{ form_errors(form) }}
+        {{ form_widget(form) }}
+        {{ form_help(form) }}
+    </div>
+{% endblock %}
