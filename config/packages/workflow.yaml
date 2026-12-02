@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 framework:
     workflows:
 #        dealers_den_application:
