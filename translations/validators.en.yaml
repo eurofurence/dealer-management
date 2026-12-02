@@ -1,0 +1,11 @@
+dealer:
+    resale:
+        should_be_blank: >
+            You can not fill out this field if you also declare that you do not intend to resell items.
+        should_fill: >
+            Please fill out this field if you intend to resell items or tick the box below if you do not.
+    websites:
+        max: >
+            You can not fill out more than {{ limit }} websites.
+    tos_agreed:
+        required: You must agree to the terms of service.

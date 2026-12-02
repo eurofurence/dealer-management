@@ -1,1 +1,31 @@
 TablePackage: Table Package
+
+
+dealer:
+    merchandise:
+        help: >
+            Please provide details about the merchandise or services you plan to
+            offer at the Dealers' Den. Examples of items may include prints,
+            badge commissions, comics, or other related goods or services.
+            This information will assist us in better understanding your
+            offerings and assist with placement within the Dealer’s Den.
+    resale:
+        help: >
+            To help us with planning, please briefly describe wich products you plan
+            to resell and where they originated from (manufacturer or license holder).
+            Otherwise please tick the Checkbox below.
+            No items may be offered that infringe upon the rights of third parties,
+            including unlicensed third-party intellectual property.
+        should_be_blank: >
+            You can not fill out this field if you also declare that you do not intend to resell items.
+        should_fill: >
+            Please fill out this field if you intend to resell items or tick the box below if you do not.
+    no_resale:
+        label: >
+            I do not intend to sell, in whole or in part, items in the Dealers' Den that
+            were not designed or produced by myself (e.g. as an authorized reseller).
+    tos_agreed:
+        label: >
+            I confirm that I have read and agree to abide by the Dealers' Den Terms of Service.
+        help: >
+            Click here to open the Dealers' Den Terms of Service in a new window or a new tab.

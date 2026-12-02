@@ -3,7 +3,9 @@
 namespace App\Entity;
 
 use App\Repository\DealerApplicationRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Tracks the role of one user as a Dealer or Share in a Dealership.
@@ -42,6 +44,56 @@ class Dealer
      */
     #[ORM\ManyToOne(inversedBy: 'dealers')]
     private ?PublicProfile $publicProfile = null;
+
+    /**
+     * @var string|null The official name of the dealer, as printed e.g. on a badge.
+     */
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 60)]
+    private ?string $name = null;
+
+    /**
+     * @var mixed|null List of URLs of websites/galleries/portfolios of the dealer.
+     */
+    #[ORM\Column(type: Types::JSONB, nullable: true)]
+    #[Assert\Count(max: 3, maxMessage: 'dealer.websites.max')]
+    private mixed $websites = null;
+
+    /**
+     * @var string|null Description of the merchandise/services sold by the dealer.
+     */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $merchandise = null;
+
+    /**
+     * @var string|null Explanation about intended resale of merchandise/services.
+     */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Assert\When(
+        expression: '!this.isNoResale()',
+        constraints: new Assert\NotBlank(message: 'dealer.resale.should_fill'),
+        otherwise: new Assert\Blank(message: 'dealer.resale.should_be_blank'),
+    )]
+    private ?string $resale = null;
+
+    /**
+     * @var bool Declaration that no resale of merchandise/services is intended.
+     */
+    #[ORM\Column]
+    private bool $noResale = false;
+
+    /**
+     * @var string|null Optional comments by the dealer.
+     */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Assert\Length(max: 2000)]
+    private ?string $comments = null;
+
+    /**
+     * @var \DateTimeImmutable|null Timestamp when the Terms of Service were agreed to.
+     */
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $tosAgreedAt = null;
 
     public function getId(): ?int
     {
@@ -111,6 +163,90 @@ class Dealer
     public function setPublicProfile(?PublicProfile $publicProfile): static
     {
         $this->publicProfile = $publicProfile;
+
+        return $this;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(?string $name): static
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    public function getWebsites(): mixed
+    {
+        return $this->websites;
+    }
+
+    public function setWebsites(mixed $websites): static
+    {
+        $this->websites = $websites;
+
+        return $this;
+    }
+
+    public function getMerchandise(): ?string
+    {
+        return $this->merchandise;
+    }
+
+    public function setMerchandise(?string $merchandise): static
+    {
+        $this->merchandise = $merchandise;
+
+        return $this;
+    }
+
+    public function getResale(): ?string
+    {
+        return $this->resale;
+    }
+
+    public function setResale(?string $resale): static
+    {
+        $this->resale = $resale;
+
+        return $this;
+    }
+
+    public function isNoResale(): bool
+    {
+        return $this->noResale;
+    }
+
+    public function setNoResale(bool $noResale): static
+    {
+        $this->noResale = $noResale;
+
+        return $this;
+    }
+
+    public function getComments(): ?string
+    {
+        return $this->comments;
+    }
+
+    public function setComments(?string $comments): static
+    {
+        $this->comments = $comments;
+
+        return $this;
+    }
+
+    public function getTosAgreedAt(): ?\DateTimeImmutable
+    {
+        return $this->tosAgreedAt;
+    }
+
+    public function setTosAgreedAt(?\DateTimeImmutable $tosAgreedAt): static
+    {
+        $this->tosAgreedAt = $tosAgreedAt;
 
         return $this;
     }

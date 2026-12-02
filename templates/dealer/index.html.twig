@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dealer index{% endblock %}
+
+{% block body %}
+    <h1>Dealer index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Websites</th>
+                <th>Merchandise</th>
+                <th>Resale</th>
+                <th>NoResale</th>
+                <th>Comments</th>
+                <th>TosAgreedAt</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for dealer in dealers %}
+            <tr>
+                <td>{{ dealer.id }}</td>
+                <td>{{ dealer.name }}</td>
+                <td>
+                    <ul>
+                    {% for website in dealer.websites %}
+                        <li><a href="{{ website|e('html_attr') }}" target="_blank">{{ website }}</a></li>
+                    {% endfor %}
+                    </ul>
+                </td>
+                <td>{{ dealer.merchandise }}</td>
+                <td>{{ dealer.resale }}</td>
+                <td>{{ dealer.noResale ? 'Yes' : 'No' }}</td>
+                <td>{{ dealer.comments }}</td>
+                <td>{{ dealer.tosAgreedAt ? dealer.tosAgreedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_dealer_show', {'id': dealer.id}) }}">show</a>
+                    <a href="{{ path('app_dealer_edit', {'id': dealer.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_dealer_new') }}">Create new</a>
+{% endblock %}

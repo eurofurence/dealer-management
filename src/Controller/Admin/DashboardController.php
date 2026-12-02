@@ -44,7 +44,8 @@ class DashboardController extends AbstractDashboardController
 
         yield MenuItem::section('Curation');
 
-        yield MenuItem::linkTo(PublicProfileCrudController::class, 'Profiles', 'fas fas-checklist');
+        yield MenuItem::linkTo(DealerCrudController::class, 'Dealers', 'fas fa-person-walking-luggage');
+        yield MenuItem::linkTo(PublicProfileCrudController::class, 'Profiles', 'fas fa-address-card');
         yield MenuItem::linkTo(KeywordCrudController::class, 'Keywords', 'fas fa-key');
         yield MenuItem::linkTo(TableCrudController::class, 'Tables', 'fas fa-table');
 
