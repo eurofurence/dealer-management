@@ -49,6 +49,23 @@ test: prepare-test-db
 @console *args:
     php bin/console "$@"
 
+# Check with PHP CS Fixer
+php-lint:
+    php vendor/bin/php-cs-fixer check
+
+# Format using PHP CS Fixer
+php-format:
+    php vendor/bin/php-cs-fixer fix
+
+# Run all linters
+lint: php-lint
+
+# Run all formatters
+format: php-format
+
+# Run all checking commands
+check: lint test
+
 # Define the port selector for the fuser command in why, stop and stop-selective
 fuser_known_ports := "8000/tcp 5173/tcp 8443/tcp 8443/udp 8080/tcp"
 
