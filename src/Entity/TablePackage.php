@@ -57,7 +57,6 @@ class TablePackage
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $productKey = null;
 
-
     public function __construct()
     {
         $this->requestingDealerships = new ArrayCollection();
@@ -132,5 +131,4 @@ class TablePackage
 
         return $this;
     }
-
 }

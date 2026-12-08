@@ -3,7 +3,6 @@
 namespace App\Tests\Controller;
 
 use App\Entity\Dealer;
-use App\Repository\DealerApplicationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -13,7 +12,7 @@ final class DealerControllerTest extends WebTestCase
 {
     private KernelBrowser $client;
     private EntityManagerInterface $manager;
-    /** @var EntityRepository<Dealer> $dealerRepository */
+    /** @var EntityRepository<Dealer> */
     private EntityRepository $dealerRepository;
     private string $path = '/dealer/';
 

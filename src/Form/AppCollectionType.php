@@ -26,7 +26,7 @@ class AppCollectionType extends CollectionType
             'keep_as_list' => true,
             // Numeric labels on simple ordered arrays without special keys is not useful
             'entry_options' => [
-                'label' => false
+                'label' => false,
             ],
         ]);
     }

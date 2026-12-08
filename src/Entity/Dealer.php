@@ -148,7 +148,7 @@ class Dealer
 
     /**
      * @return Dealership|null The dealership associated with this application.
-     * In the invalid case of multiple association, the main dealership is returned.
+     *                         In the invalid case of multiple association, the main dealership is returned.
      */
     public function getDealership(): ?Dealership
     {

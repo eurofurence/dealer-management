@@ -15,7 +15,6 @@ class TablePackageCrudController extends AbstractCrudController
         return TablePackage::class;
     }
 
-
     public function configureFields(string $pageName): iterable
     {
         return [
@@ -23,8 +22,7 @@ class TablePackageCrudController extends AbstractCrudController
             TextField::new('name'),
             MoneyField::new('price')
                 ->setCurrency('EUR')
-                ->setStoredAsCents()
-            ,
+                ->setStoredAsCents(),
         ];
     }
 }

@@ -10,12 +10,11 @@ class KeywordFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-
         $heroes = [
             'Digital Art',
             'Traditional Art',
             'Sculptures',
-            'Fursuit Supplies'
+            'Fursuit Supplies',
         ];
 
         foreach ($heroes as $hero) {

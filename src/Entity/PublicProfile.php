@@ -50,7 +50,6 @@ class PublicProfile
         $this->keywords = new ArrayCollection();
     }
 
-
     public function getId(): ?int
     {
         return $this->id;
@@ -151,5 +150,4 @@ class PublicProfile
 
         return $this;
     }
-
 }

@@ -12,6 +12,11 @@ $finder = (new PhpCsFixer\Finder())
 return (new PhpCsFixer\Config())
     ->setRules([
         '@Symfony' => true,
+        'phpdoc_annotation_without_dot' => false,
+        'yoda_style' => [
+            'equal' => false,
+            'identical' => false,
+        ],
     ])
     ->setFinder($finder)
 ;

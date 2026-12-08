@@ -52,7 +52,6 @@ class Dealership
     #[ORM\ManyToOne(inversedBy: 'assignedToDealerships')]
     private ?TablePackage $assignedTablePackage = null;
 
-
     /**
      * @var Table|null The table where this dealership is located.
      *
@@ -73,7 +72,6 @@ class Dealership
      */
     #[ORM\OneToMany(targetEntity: DealershipInvitation::class, mappedBy: 'dealership', orphanRemoval: true)]
     private Collection $dealershipInvitations;
-
 
     public function __construct()
     {
@@ -236,5 +234,4 @@ class Dealership
 
         return $this;
     }
-
 }

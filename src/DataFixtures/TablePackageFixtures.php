@@ -10,7 +10,6 @@ class TablePackageFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-
         $ddPackages = [
             ['half', 'Half Table', 5000],
             ['full', 'Full Table', 10000],

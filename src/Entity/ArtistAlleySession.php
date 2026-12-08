@@ -35,11 +35,11 @@ class ArtistAlleySession
     #[ORM\ManyToOne(inversedBy: 'artistAlleySessions')]
     private ?PublicProfile $publicProfile = null;
 
-
     public function getId(): ?int
     {
         return $this->id;
     }
+
     public function getUser(): ?User
     {
         return $this->user;
@@ -75,5 +75,4 @@ class ArtistAlleySession
 
         return $this;
     }
-
 }

@@ -24,15 +24,15 @@ class DealerType extends AbstractType
                 'entry_options' => [
                     'label' => false,
                     'constraints' => [
-                        new Assert\Url()
-                    ]
+                        new Assert\Url(),
+                    ],
                 ],
                 'constraints' => [
-                    //new Assert\Count(min: 1, max: 3)
-                ]
+                    // new Assert\Count(min: 1, max: 3)
+                ],
             ])
             ->add('merchandise', TextareaType::class, [
-                'help' => 'dealer.merchandise.help'
+                'help' => 'dealer.merchandise.help',
             ])
             ->add('resale', TextareaType::class, [
                 'help' => 'dealer.resale.help',
@@ -46,7 +46,7 @@ class DealerType extends AbstractType
             ->add('tosAgreed', CheckboxType::class, [
                 'mapped' => false,
                 'constraints' => [
-                    new Assert\IsTrue(message: 'dealer.tos_agreed.required')
+                    new Assert\IsTrue(message: 'dealer.tos_agreed.required'),
                 ],
                 'label' => 'dealer.tos_agreed.label',
                 'help' => 'dealer.tos_agreed.help',
@@ -57,11 +57,14 @@ class DealerType extends AbstractType
                 $checked = $event->getForm()->get('tosAgreed')->getData();
                 /** @var Dealer $entity */
                 $entity = $event->getData();
-                if (!$entity) return;
+                if (!$entity) {
+                    return;
+                }
                 if ($checked) {
                     // Add date if checked and was not set before
-                    if ($entity->getTosAgreedAt() === null)
+                    if ($entity->getTosAgreedAt() === null) {
                         $entity->setTosAgreedAt(new \DateTimeImmutable());
+                    }
                 } else {
                     // Clear date if unchecked
                     $entity->setTosAgreedAt(null);
