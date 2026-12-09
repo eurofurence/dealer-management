@@ -6,6 +6,7 @@ use App\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * Represents one actual person which logs in via the external IDP.
@@ -19,7 +20,7 @@ use Doctrine\ORM\Mapping as ORM;
  */
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: 'app_user')]
-class User
+class User implements UserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -55,6 +56,9 @@ class User
      */
     #[ORM\OneToMany(targetEntity: Keyword::class, mappedBy: 'submittedBy')]
     private Collection $submittedKeywords;
+
+    #[ORM\Column(length: 255)]
+    private ?string $email = null;
 
     public function __construct()
     {
@@ -216,6 +220,45 @@ class User
                 $submittedKeyword->setSubmittedBy(null);
             }
         }
+
+        return $this;
+    }
+
+    /**
+     * The list of security roles this user gets.
+     *
+     * @see UserInterface
+     */
+    public function getRoles(): array
+    {
+        $roles = [];
+        $roles[] = 'ROLE_USER';
+        // TODO: Replace with actual role logic
+        if (str_contains($this->getEmail() ?? '', 'admin')) {
+            $roles[] = 'ROLE_ADMIN';
+        }
+
+        return $roles;
+    }
+
+    /**
+     * A visual identifier that represents this user.
+     *
+     * @see UserInterface
+     */
+    public function getUserIdentifier(): string
+    {
+        return $this->getEmail() ?? printf('User#%d', $this->getId());
+    }
+
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+
+    public function setEmail(string $email): static
+    {
+        $this->email = $email;
 
         return $this;
     }

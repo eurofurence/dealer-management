@@ -20,12 +20,12 @@
         {% endif %}
     </head>
     <body class="d-flex flex-column min-vh-100">
-        {% include '_navbar.html.twig' %}
+        {% include 'partials/_navbar.html.twig' %}
         <main class="container">
         {% block body %}{% endblock %}
         </main>
         <div class="mt-auto container">
-        {% include '_footer.html.twig' %}
+        {% include 'partials/_footer.html.twig' %}
         </div>
     </body>
 </html>

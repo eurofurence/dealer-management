@@ -21,9 +21,7 @@
             </ul>
             {# Righthand user menu #}
             <ul class="navbar-nav mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Sign In</a>
-                </li>
+                {{ render(controller('\\App\\Controller\\Dev\\InsecureDevLoginController::userDropdownFragment')) }}
             </ul>
         </div>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
