@@ -4,7 +4,7 @@
     - Initial Theme
     - Admin Panel
 - First Milestones:
-    - Mock User System (Memory User)
+    - Mock User System (Memory User) ✅
     - Dealer/Dealership Registration Form can be submitted and inspected
     - Dealership is generated and assigned to the creating Dealer
     - Dealership Application can be approved or denied (In Admin Panel)

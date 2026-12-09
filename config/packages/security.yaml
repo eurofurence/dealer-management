@@ -29,7 +29,7 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
 
 when@dev:
@@ -38,3 +38,5 @@ when@dev:
             main:
                 # We need an authenticator for the \App\Controller\Dev\InsecureDevLoginController to work
                 custom_authenticator: App\Security\DummyAuthenticator
+                logout:
+                    path: app_dev_insecure_logout

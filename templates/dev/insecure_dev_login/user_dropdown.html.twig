@@ -1,27 +1,48 @@
 <li class="nav-item dropdown">
     <a class="nav-link dropdown-toggle" id="mockUserMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-        {% if is_granted('ROLE_USER') %}
-            {{ app.user.userIdentifier }}
+        {% if is_granted('ROLE_ADMIN') %}
+            <i class="bi bi-shield-fill"></i> {{ app.user.userIdentifier }}
+        {% elseif is_granted('ROLE_USER') %}
+            <i class="bi bi-person-fill"></i> {{ app.user.userIdentifier }}
         {% else %}
-            Mock Login
+            <i class="bi bi-box-arrow-in-right"></i> Mock Login
         {% endif %}
     </a>
     <ul class="dropdown-menu" aria-labelledby="mockUserMenu">
         <li><span class="dropdown-header">Log in as:</span></li>
         {% for user in users %}
             {% if user == app.user %}
-                <li><span class="dropdown-item active">{{ user.userIdentifier }}</span></li>
+                <li><span class="dropdown-item active">
+                        {% if is_granted_for_user(user, 'ROLE_ADMIN') %}
+                            <i class="bi bi-shield-fill"></i>
+                        {% else %}
+                            <i class="bi bi-person-fill"></i>
+                        {% endif %}
+                        {{ user.userIdentifier }}
+                    </span></li>
             {% else %}
             <li>
                 <form action="{{ path('app_dev_insecure_login') }}" method="post">
-                    <button type="submit" name="email" class="btn btn-link dropdown-item" value="{{ user.email }}">{{ user.userIdentifier }}</button>
+                    <button type="submit" name="email" class="btn btn-link dropdown-item" value="{{ user.email }}">
+                        {% if is_granted_for_user(user, 'ROLE_ADMIN') %}
+                            <i class="bi bi-shield"></i>
+                        {% else %}
+                            <i class="bi bi-person"></i>
+                        {% endif %}
+                        {{ user.userIdentifier }}
+                    </button>
                 </form>
             </li>
             {% endif %}
         {% endfor %}
         {% if is_granted('ROLE_USER') %}
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="{{ path('app_dev_insecure_logout') }}">Log out</a></li>
+            <li>
+                <a class="dropdown-item" href="{{ path('app_dev_insecure_logout') }}">
+                    <i class="bi bi-box-arrow-left"></i>
+                    Log out
+                </a>
+            </li>
         {% endif %}
     </ul>
 </li>
