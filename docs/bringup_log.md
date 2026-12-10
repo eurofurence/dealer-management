@@ -80,3 +80,19 @@ Delete `assets/vendor` folder, repopulate with:
 
 Then add sass watcher to justfile.
 
+### 6a. Adding UX Toolkit
+
+To make Bootstrap easier to use within Twig templates, we can benefit from the ready-made design kit.
+These are copied into our repo, so updating can only be done by reinstalling them. This is intentional.
+See: https://ux.symfony.com/toolkit
+
+    composer require --dev symfony/ux-toolkit
+
+For Bootstrap components, see: https://ux.symfony.com/toolkit/kits/bootstrap/components
+
+Installing/Updating a component is done like this...
+
+    php bin/console ux:install --kit bootstrap
+
+...and choose the kit to install. The files are then found in `templates/components`.
+
