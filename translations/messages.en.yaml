@@ -1,5 +1,10 @@
 TablePackage: Table Package
 
+enum:
+    yes: 'Yes'
+    no: 'No'
+    any: 'Any'
+
 app:
     # The official long-form app title
     title: "Eurofurence Dealer's\u00A0Den Portal"
@@ -7,6 +12,11 @@ app:
     title_suffix: Eurofurence
 
 dealer:
+    role:
+        main: Main Dealer
+        share: Share Dealer
+        assistant: Assistant
+        unassigned: Unassigned
     merchandise:
         help: >
             Please provide details about the merchandise or services you plan to
