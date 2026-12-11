@@ -1,5 +1,10 @@
 TablePackage: Table Package
 
+app:
+    # The official long-form app title
+    title: "Eurofurence Dealer's\u00A0Den Portal"
+    # The short suffix in the browser title bar
+    title_suffix: Eurofurence
 
 dealer:
     merchandise:

@@ -1,65 +1,63 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HomepageController!{% endblock %}
-
 {% block body %}
-    <div class="container col-xl-10 px-4 py-5">
-        <div class="text-center text-lg-start">
+    <div class="col-xl-9 mx-auto">
+        <div class="text-center">
             <h1 class="display-4 fw-bold lh-1 text-body-emphasis mb-3">
-                Eurofurence Dealer's&nbsp;Den Portal
+                {% trans %}app.title{% endtrans %}
             </h1>
-            <p class="col-lg-10 fs-4 mb-5">
+            <p class="fs-4 mb-5">
                 Hello and a warm Welcome!
                 Thank you for your interest in the Eurofurence Dealer's&nbsp;Den and Artist Alley.
                 On this website, you can:
             </p>
-            <twig:Alert>
-                This page is under construction. The layout is just here to show off some options.
-            </twig:Alert>
-            <div class="row mt-5">
-                <div class="col-12 col-xl-6 mb-4">
-                    <twig:Card class="h-100">
-                        <twig:Card:Header>
-                            Dealer's Den
-                        </twig:Card:Header>
-                        <twig:Card:Body>
-                            <i class="bi bi-shop float-end fs-1 ms-3 text-primary"></i>
-                            You want to sell your goods in the Dealer's Den?
-                            Then you need to apply for a table.
-                        </twig:Card:Body>
-                        <twig:Card:Footer>
-                            <twig:Button size="lg" tag="a" href="{{ path('app_dealer_new') }}" class="py-3">
-                                <i class="bi bi-clipboard-check-fill me-2"></i>
-                                Apply for a Table in the Dealer's&nbsp;Den
-                            </twig:Button>
-                        </twig:Card:Footer>
-                    </twig:Card>
-                </div>
-                <div class="col-12 col-xl-6 mb-4">
-                    <twig:Card class="h-100">
-                        <twig:Card:Header>
-                            Artist Alley
-                        </twig:Card:Header>
-                        <twig:Card:Body>
-                            <i class="bi bi-brush float-end fs-1 ms-3 text-primary"></i>
-                            You want to sell artworks, commissions or small items
-                            but did not get a Table in the Dealer's Den?
-                            Then you can try to find a spot in the Artist Alley.
-                        </twig:Card:Body>
-                        <twig:Card:Footer>
-                            <twig:Button size="lg" tag="a" href="#" class="py-3">
-                                <i class="bi bi-clipboard-check-fill me-2"></i>
-                                Check-in for an Artist&nbsp;Alley Table
-                            </twig:Button>
-                        </twig:Card:Footer>
-                    </twig:Card>
-                </div>
-                <div class="col-12 col-xl-6 mb-4">
-                    <a href="#" class="btn btn-lg p-3 w-100 btn-primary">
-                        <i class="bi bi-person-vcard-fill me-2"></i>
-                        Prepare your publicly visible Profile
-                    </a>
-                </div>
+            </div>
+        <twig:Alert>
+            This page is under construction. The layout is just here to show off some options.
+        </twig:Alert>
+        <div class="row mt-5">
+            <div class="col-12 col-xl-6 mb-4">
+                <twig:Card class="h-100">
+                    <twig:Card:Header>
+                        Dealer's Den
+                    </twig:Card:Header>
+                    <twig:Card:Body>
+                        <i class="bi bi-shop float-end fs-1 ms-3 text-primary"></i>
+                        You want to sell your goods in the Dealer's Den?
+                        Then you need to apply for a table.
+                    </twig:Card:Body>
+                    <twig:Card:Footer>
+                        <twig:Button size="lg" tag="a" href="{{ path('app_dealer_new') }}" class="py-3">
+                            <i class="bi bi-clipboard-check-fill me-2"></i>
+                            Apply for a Table in the Dealer's&nbsp;Den
+                        </twig:Button>
+                    </twig:Card:Footer>
+                </twig:Card>
+            </div>
+            <div class="col-12 col-xl-6 mb-4">
+                <twig:Card class="h-100">
+                    <twig:Card:Header>
+                        Artist Alley
+                    </twig:Card:Header>
+                    <twig:Card:Body>
+                        <i class="bi bi-brush float-end fs-1 ms-3 text-primary"></i>
+                        You want to sell artworks, commissions or small items
+                        but did not get a Table in the Dealer's Den?
+                        Then you can try to find a spot in the Artist Alley.
+                    </twig:Card:Body>
+                    <twig:Card:Footer>
+                        <twig:Button size="lg" tag="a" href="#" class="py-3">
+                            <i class="bi bi-clipboard-check-fill me-2"></i>
+                            Check-in for an Artist&nbsp;Alley Table
+                        </twig:Button>
+                    </twig:Card:Footer>
+                </twig:Card>
+            </div>
+            <div class="col-12 col-xl-6 mb-4">
+                <a href="#" class="btn btn-lg p-3 w-100 btn-primary">
+                    <i class="bi bi-person-vcard-fill me-2"></i>
+                    Prepare your publicly visible Profile
+                </a>
             </div>
         </div>
     </div>

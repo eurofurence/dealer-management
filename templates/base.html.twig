@@ -3,7 +3,14 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{% block title %}Welcome!{% endblock %}</title>
+        {%- set _title %}{% block title %}{% endblock %}{% endset %}
+        <title>
+            {%- if _title|trim|length > 0 -%}
+                {{ _title }} - {% trans %}app.title_suffix{% endtrans %}
+            {%- else -%}
+                {% trans %}app.title{% endtrans %}
+            {%- endif -%}
+        </title>
         {# TODO: Favicon, Metadata #}
         {% block stylesheets %}
         {% endblock %}
@@ -21,9 +28,12 @@
     </head>
     <body class="d-flex flex-column min-vh-100">
         {% include 'partials/_navbar.html.twig' %}
-        <main class="container">
-        {% block body %}{% endblock %}
-        </main>
+        {% block outer_body %}
+            <main class="container my-2 my-lg-4">
+                {% if _title|trim|length > 0 %}<h1>{{ _title }}</h1>{% endif %}
+                {% block body %}{% endblock %}
+            </main>
+        {% endblock %}
         <div class="mt-auto container">
         {% include 'partials/_footer.html.twig' %}
         </div>

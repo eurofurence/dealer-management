@@ -1,5 +1,5 @@
 <li class="nav-item dropdown">
-    <a class="nav-link dropdown-toggle" id="mockUserMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <a class="nav-link dropdown-toggle{% if is_granted('ROLE_USER') %} active{% endif %}" id="mockUserMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
         {% if is_granted('ROLE_ADMIN') %}
             <i class="bi bi-shield-fill"></i> {{ app.user.userIdentifier }}
         {% elseif is_granted('ROLE_USER') %}
