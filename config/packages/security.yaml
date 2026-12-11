@@ -37,6 +37,13 @@ when@dev:
         firewalls:
             main:
                 # We need an authenticator for the \App\Controller\Dev\InsecureDevLoginController to work
-                custom_authenticator: App\Security\DummyAuthenticator
+                custom_authenticator: App\Security\Dev\DummyAuthenticator
+                # Handle 401 by showing a simple login chooser to emulate production behavior of redirection to SSO
+                entry_point_path: app_dev_insecure_login_chooser
+                # Handle 403 by showing the same login choose ...
+                # access_denied_path: app_dev_insecure_access_denied
+                # ... extended via a proper handler to also add the correct target path for redirection on success:
+                access_denied_handler: App\Security\Dev\InsecureDevAccessDeniedHandler
+                # A simple logout by path
                 logout:
                     path: app_dev_insecure_logout

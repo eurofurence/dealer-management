@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mock Login{% endblock %}
+{% block body %}
+    <twig:Alert>
+        This is a mockup login for development only.
+    </twig:Alert>
+    {% if reason == 'access_denied' %}
+        <twig:Alert color="danger">The page you requested needs higher privileges!</twig:Alert>
+    {% else %}
+        <twig:Alert color="warning">The page you requested needs you to be logged in.</twig:Alert>
+    {% endif %}
+    <p>
+        Choose who to login as:
+    </p>
+    <div class="row">
+        {% for user in users %}
+            <div class="col">
+            {% if user == app.user %}
+                <span class="btn btn-outline-primary disabled">
+                        {% if is_granted_for_user(user, 'ROLE_ADMIN') %}
+                            <i class="bi bi-shield-fill"></i>
+                        {% else %}
+                            <i class="bi bi-person-fill"></i>
+                        {% endif %}
+                        {{ user.userIdentifier }}
+                    </span>
+            {% else %}
+                    <form action="{{ path('app_dev_insecure_login') }}" method="post">
+                        <button type="submit" name="email" class="btn btn-primary" value="{{ user.email }}">
+                            {% if is_granted_for_user(user, 'ROLE_ADMIN') %}
+                                <i class="bi bi-shield"></i>
+                            {% else %}
+                                <i class="bi bi-person"></i>
+                            {% endif %}
+                            {{ user.userIdentifier }}
+                        </button>
+                    </form>
+            {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+    {% if is_granted('ROLE_USER') %}
+        <div class="mt-3">
+            <h3>You are already logged in.</h3>
+            <a class="btn btn-warning" href="{{ path('app_dev_insecure_logout') }}">
+                <i class="bi bi-box-arrow-left"></i>
+                Log out
+            </a>
+        </div>
+    {% endif %}
+    {{ dump(app.request) }}
+{% endblock %}

@@ -42,9 +42,12 @@ final class InsecureDevLoginController extends AbstractController
         if (!$user) {
             throw $this->createNotFoundException();
         }
-        $security->login($user);
 
-        return $this->redirectToRoute('app_homepage');
+        // Response will come from \App\Security\DummyAuthenticator::onAuthenticationSuccess
+        $response = $security->login($user);
+
+        // Fallback: Reroute to homepage
+        return $response ?? $this->redirectToRoute('app_homepage');
     }
 
     #[Route('/logout', name: 'app_dev_insecure_logout', methods: ['GET'])]
@@ -63,6 +66,19 @@ final class InsecureDevLoginController extends AbstractController
 
         return $this->render('dev/insecure_dev_login/user_dropdown.html.twig', [
             'users' => $users,
+        ]);
+    }
+
+    #[Route('/login-choose', name: 'app_dev_insecure_login_chooser', defaults: ['reason' => 'login_required'], methods: ['GET'])]
+    #[Route('/access-denied', name: 'app_dev_insecure_access_denied', defaults: ['reason' => 'access_denied'], methods: ['GET'])]
+    public function loginScreen(string $reason, UserRepository $userRepository): Response
+    {
+        $this->guardDevMode();
+        $users = $userRepository->findAll();
+
+        return $this->render('dev/insecure_dev_login/login_chooser.html.twig', [
+            'users' => $users,
+            'reason' => $reason,
         ]);
     }
 }
