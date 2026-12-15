@@ -16,6 +16,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use Symfony\Component\Form\Extension\Core\Type\UrlType;
 
+/**
+ * @extends AbstractCrudController<Dealer>
+ */
 class DealerCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string

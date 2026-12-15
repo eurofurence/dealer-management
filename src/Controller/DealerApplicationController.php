@@ -5,7 +5,6 @@ namespace App\Controller;
 use App\Entity\Dealer;
 use App\Entity\User;
 use App\Form\DealerType;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,7 +24,6 @@ final class DealerApplicationController extends AbstractController
     #[Route('/', name: 'app_dealer_index')]
     public function index(#[CurrentUser] User $user): Response
     {
-        /** @var Dealer[]|Collection $applications */
         $applications = $user->getDealers();
 
         return $this->render('dealer_application/index.html.twig', [

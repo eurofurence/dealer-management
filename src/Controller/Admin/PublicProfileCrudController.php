@@ -9,7 +9,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
 /**
- * @implements AbstractCrudController<PublicProfile>
+ * @extends AbstractCrudController<PublicProfile>
  */
 class PublicProfileCrudController extends AbstractCrudController
 {

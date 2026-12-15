@@ -16,6 +16,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\ChoiceFilter;
 
+/**
+ * @extends AbstractCrudController<Dealership>
+ */
 class DealershipCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string

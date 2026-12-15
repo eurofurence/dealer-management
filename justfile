@@ -38,6 +38,7 @@ prepare-test-db:
     @echo "Clearing test database"
     bin/console --env=test doctrine:schema:drop --full-database --force
     bin/console --env=test doctrine:migrations:migrate --no-interaction
+    bin/console --env=test doctrine:fixtures:load --no-interaction
 
 # Run all test cases
 test: prepare-test-db

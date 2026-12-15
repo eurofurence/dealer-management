@@ -12,6 +12,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
+/**
+ * @extends AbstractCrudController<Table>
+ */
 class TableCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string

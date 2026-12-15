@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Represents one actual person which logs in via the external IDP.
@@ -58,7 +59,8 @@ class User implements UserInterface
     private Collection $submittedKeywords;
 
     #[ORM\Column(length: 255)]
-    private ?string $email = null;
+    #[Assert\NotBlank()]
+    private ?string $email;
 
     public function __construct()
     {

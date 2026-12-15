@@ -37,13 +37,13 @@ class Keyword
     private bool $isAfterDark = false;
 
     /**
-     * @var bool|null Users can select this keyword themselves.
+     * @var bool Users can select this keyword themselves.
      */
     #[ORM\Column]
     private bool $isUserSelectable = true;
 
     /**
-     * @var bool|null Mark this keyword as blocked.
+     * @var bool Mark this keyword as blocked.
      *
      * Important: This does not necessarily mean the word is deemed inappropriate.
      * It could also be used to block too generic keywords or alternative spellings/words.
