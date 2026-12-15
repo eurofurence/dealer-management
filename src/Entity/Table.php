@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\AreaEnum;
 use App\Repository\TableRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -33,8 +34,23 @@ class Table
     #[ORM\OneToOne(mappedBy: 'table', cascade: ['persist', 'remove'])]
     private ?Dealership $dealership = null;
 
+    /**
+     * @var bool This table is in an after-dark zone.
+     */
     #[ORM\Column]
     private bool $afterDark = false;
+
+    /**
+     * @var AreaEnum|null The overall venue area this table is in (DD/AA).
+     */
+    #[ORM\Column(enumType: AreaEnum::class)]
+    private ?AreaEnum $area = null;
+
+    /**
+     * @var string|null The official table number, can consist of a mix of characters and numbers.
+     */
+    #[ORM\Column(length: 7)]
+    private ?string $number = null;
 
     public function __construct()
     {
@@ -44,6 +60,11 @@ class Table
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    public function __toString(): string
+    {
+        return $this->getNumber() ?? sprintf('Table#%d', $this->id);
     }
 
     /**
@@ -106,6 +127,30 @@ class Table
     public function setAfterDark(bool $afterDark): static
     {
         $this->afterDark = $afterDark;
+
+        return $this;
+    }
+
+    public function getArea(): ?AreaEnum
+    {
+        return $this->area;
+    }
+
+    public function setArea(AreaEnum $area): static
+    {
+        $this->area = $area;
+
+        return $this;
+    }
+
+    public function getNumber(): ?string
+    {
+        return $this->number;
+    }
+
+    public function setNumber(string $number): static
+    {
+        $this->number = $number;
 
         return $this;
     }
