@@ -11,6 +11,10 @@ app:
     # The short suffix in the browser title bar
     title_suffix: Eurofurence
 
+area:
+    dealers-den: "Dealer's\u00A0Den"
+    artist-alley: "Artist\u00A0Alley"
+
 dealer:
     role:
         main: Main Dealer

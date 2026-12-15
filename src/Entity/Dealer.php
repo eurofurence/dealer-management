@@ -58,6 +58,10 @@ class Dealer
      */
     #[ORM\Column(type: Types::JSONB, nullable: true)]
     #[Assert\Count(max: 3, maxMessage: 'dealer.websites.max')]
+    #[Assert\All([
+        new Assert\Url(),
+        new Assert\NotBlank(),
+    ])]
     private mixed $websites = null;
 
     /**

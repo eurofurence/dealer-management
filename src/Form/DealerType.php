@@ -14,7 +14,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * Dealer application form
+ * Dealer application form.
  *
  * @extends AbstractType<Dealer>
  */
@@ -28,16 +28,14 @@ class DealerType extends AbstractType
                 'entry_type' => UrlType::class,
                 'entry_options' => [
                     'label' => false,
-                    'constraints' => [
+                    /*'constraints' => [
                         new Assert\Url(),
-                    ],
-                ],
-                'constraints' => [
-                    // new Assert\Count(min: 1, max: 3)
+                    ], */
                 ],
             ])
             ->add('merchandise', TextareaType::class, [
                 'help' => 'dealer.merchandise.help',
+                'required' => false,
             ])
             ->add('resale', TextareaType::class, [
                 'help' => 'dealer.resale.help',
