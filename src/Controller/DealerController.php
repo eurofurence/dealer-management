@@ -14,7 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/dealer')]
 final class DealerController extends AbstractController
 {
-    #[Route(name: 'app_dealer_index', methods: ['GET'])]
+    // #[Route(name: 'app_dealer_index', methods: ['GET'])]
     public function index(DealerApplicationRepository $dealerApplicationRepository): Response
     {
         return $this->render('dealer/index.html.twig', [
@@ -22,7 +22,7 @@ final class DealerController extends AbstractController
         ]);
     }
 
-    #[Route('/new', name: 'app_dealer_new', methods: ['GET', 'POST'])]
+    // #[Route('/new', name: 'app_dealer_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $dealer = new Dealer();
@@ -42,7 +42,7 @@ final class DealerController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_dealer_show', methods: ['GET'])]
+    // #[Route('/{id}', name: 'app_dealer_show', methods: ['GET'])]
     public function show(Dealer $dealer): Response
     {
         return $this->render('dealer/show.html.twig', [
@@ -50,7 +50,7 @@ final class DealerController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_dealer_edit', methods: ['GET', 'POST'])]
+    // #[Route('/{id}/edit', name: 'app_dealer_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Dealer $dealer, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(DealerType::class, $dealer);
@@ -68,7 +68,7 @@ final class DealerController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_dealer_delete', methods: ['POST'])]
+    // #[Route('/{id}', name: 'app_dealer_delete', methods: ['POST'])]
     public function delete(Request $request, Dealer $dealer, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$dealer->getId(), $request->getPayload()->getString('_token'))) {

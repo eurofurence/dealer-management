@@ -14,7 +14,7 @@ use Symfony\Component\Security\Http\Util\TargetPathTrait;
 /**
  * A simple handler that redirects 403 errors to the dev login chooser.
  * Also sets target path if that is sensible, so users get redirected to the original desired location.
- * See access_denied_handler in config/packages/security.yaml
+ * See access_denied_handler in config/packages/security.yaml.
  */
 class InsecureDevAccessDeniedHandler implements AccessDeniedHandlerInterface
 {
@@ -35,6 +35,7 @@ class InsecureDevAccessDeniedHandler implements AccessDeniedHandlerInterface
                 uri: $request->getRequestUri(),
             );
         }
-        return new RedirectResponse( $this->urlGenerator->generate('app_dev_insecure_access_denied'));
+
+        return new RedirectResponse($this->urlGenerator->generate('app_dev_insecure_access_denied'));
     }
 }

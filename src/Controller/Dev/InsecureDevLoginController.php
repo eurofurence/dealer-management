@@ -28,7 +28,8 @@ final class InsecureDevLoginController extends AbstractController
      */
     private function guardDevMode(): void
     {
-        if ($this->getParameter('kernel.environment') !== 'dev') {
+        $env = $this->getParameter('kernel.environment');
+        if ($env !== 'dev' && $env !== 'test') {
             throw $this->createNotFoundException();
         }
     }

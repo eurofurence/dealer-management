@@ -41,6 +41,7 @@ class DummyAuthenticator extends AbstractAuthenticator
 
         if ($targetPath) {
             $this->removeTargetPath($session, $firewallName);
+
             return new RedirectResponse($targetPath);
         }
 

@@ -3,6 +3,9 @@
 namespace App\Controller\Admin;
 
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
@@ -37,6 +40,21 @@ class DashboardController extends AbstractDashboardController
             ->setTitle('DD Admin');
     }
 
+    public function configureActions(): Actions
+    {
+        return parent::configureActions()
+            ->add(Crud::PAGE_INDEX, Action::DETAIL)
+        ;
+    }
+
+    public function configureCrud(): Crud
+    {
+        return Crud::new()
+            // Reverse order, by default we want to read, not edit
+            ->setDefaultRowAction([Action::DETAIL, Action::EDIT])
+        ;
+    }
+
     public function configureMenuItems(): iterable
     {
         // Find icons at: https://fontawesome.com/v5/search
@@ -45,6 +63,7 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::section('Curation');
 
         yield MenuItem::linkTo(DealerCrudController::class, 'Dealers', 'fas fa-person-walking-luggage');
+        yield MenuItem::linkTo(DealershipCrudController::class, 'Dealerships', 'fas fa-store');
         yield MenuItem::linkTo(PublicProfileCrudController::class, 'Profiles', 'fas fa-address-card');
         yield MenuItem::linkTo(KeywordCrudController::class, 'Keywords', 'fas fa-key');
         yield MenuItem::linkTo(TableCrudController::class, 'Tables', 'fas fa-table');

@@ -13,6 +13,11 @@ use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints as Assert;
 
+/**
+ * Dealer application form
+ *
+ * @extends AbstractType<Dealer>
+ */
 class DealerType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -55,7 +60,7 @@ class DealerType extends AbstractType
             ])
             ->addEventListener(FormEvents::POST_SUBMIT, function (FormEvent $event): void {
                 $checked = $event->getForm()->get('tosAgreed')->getData();
-                /** @var Dealer $entity */
+                /** @var ?Dealer $entity */
                 $entity = $event->getData();
                 if (!$entity) {
                     return;

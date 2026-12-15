@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dealer Application{% endblock %}
+
+{% block body %}
+    <p>
+        In order to apply for a Table in the Dealer's Den, you must fill out an Application.
+    </p>
+    {% if applications %}
+        <h2>Applications</h2>
+        <div class="row">
+        {% for application in applications %}
+            <div class="col-12 col-lg-6">
+                <twig:Card class="h-100">
+                    <twig:Card:Header>
+                        <twig:Badge color="secondary">{{ application.role|trans }}</twig:Badge><br>
+                        <span class="fw-bold">{{ application.dealership?.name }}</span>
+                    </twig:Card:Header>
+                    <twig:Card:Body>
+                        <twig:Card:Title>
+                            {{ application.name }}
+                        </twig:Card:Title>
+                        <twig:Card:Text>
+                            Something something TODO complete...
+                        </twig:Card:Text>
+                    </twig:Card:Body>
+                    <twig:Card:Footer class="text-end">
+                        <twig:Button tag="a" href="{{ path('app_dealer_edit', {'id': application.id}) }}">Edit</twig:Button>
+                        <twig:Button color="danger" outline="true">Delete</twig:Button>
+                    </twig:Card:Footer>
+                </twig:Card>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <twig:Alert>You do not have created an application yet.</twig:Alert>
+    {% endif %}
+{% endblock %}

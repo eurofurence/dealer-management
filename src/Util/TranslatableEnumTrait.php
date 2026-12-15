@@ -5,9 +5,8 @@ namespace App\Util;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * @implements TranslatableEnumInterface
- *
- * @extends \BackedEnum
+ * @phpstan-require-implements \BackedEnum<string>
+ * @phpstan-require-implements TranslatableEnumInterface<string>
  */
 trait TranslatableEnumTrait
 {
