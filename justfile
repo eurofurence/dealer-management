@@ -57,14 +57,21 @@ php-lint:
 php-format:
     php vendor/bin/php-cs-fixer fix
 
+# Run static analysis with PHP Stan
+php-stan:
+    php vendor/bin/phpstan analyze
+
 # Run all linters
 lint: php-lint
 
 # Run all formatters
 format: php-format
 
+# Run all static analyzers
+static: php-stan
+
 # Run all checking commands
-check: lint test
+check: lint test static
 
 # Define the port selector for the fuser command in why, stop and stop-selective
 fuser_known_ports := "8000/tcp 5173/tcp 8443/tcp 8443/udp 8080/tcp"
