@@ -78,6 +78,11 @@ class Keyword
         return $this->id;
     }
 
+    public function __toString(): string
+    {
+        return $this->name ?? sprintf('Keyword#%d', $this->id);
+    }
+
     public function getName(): ?string
     {
         return $this->name;

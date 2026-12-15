@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\DealershipRoleEnum;
 use App\Repository\DealerApplicationRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -100,6 +101,14 @@ class Dealer
         return $this->id;
     }
 
+    /**
+     * @return string Verbose display of Dealer, mainly for admin.
+     */
+    public function __toString(): string
+    {
+        return sprintf('%s (#%d)', $this->getName(), $this->getId());
+    }
+
     public function getUser(): ?User
     {
         return $this->user;
@@ -153,6 +162,22 @@ class Dealer
     public function getDealership(): ?Dealership
     {
         return $this->mainOfDealership ?? $this->shareOfDealership;
+    }
+
+    /**
+     * @return DealershipRoleEnum The role within this dealership.
+     *                            In the invalid case of multiple association, MainDealer is returned.
+     */
+    public function getRole(): DealershipRoleEnum
+    {
+        if ($this->mainOfDealership !== null) {
+            return DealershipRoleEnum::MainDealer;
+        }
+        if ($this->shareOfDealership !== null) {
+            return DealershipRoleEnum::ShareDealer;
+        }
+
+        return DealershipRoleEnum::Unassigned;
     }
 
     public function getPublicProfile(): ?PublicProfile

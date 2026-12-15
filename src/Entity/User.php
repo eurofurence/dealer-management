@@ -74,6 +74,11 @@ class User implements UserInterface
         return $this->id;
     }
 
+    public function __toString(): string
+    {
+        return $this->getUserIdentifier();
+    }
+
     /**
      * @return Collection<int, Dealer>
      */
@@ -248,7 +253,7 @@ class User implements UserInterface
      */
     public function getUserIdentifier(): string
     {
-        return $this->getEmail() ?? printf('User#%d', $this->getId());
+        return $this->getEmail() ?? sprintf('User#%d', $this->id);
     }
 
     public function getEmail(): ?string

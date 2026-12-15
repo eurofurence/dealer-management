@@ -55,6 +55,11 @@ class PublicProfile
         return $this->id;
     }
 
+    public function __toString(): string
+    {
+        return sprintf('PublicProfile#%d', $this->id);
+    }
+
     public function getUser(): ?User
     {
         return $this->user;

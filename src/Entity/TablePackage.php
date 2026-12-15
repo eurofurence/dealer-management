@@ -68,6 +68,11 @@ class TablePackage
         return $this->id;
     }
 
+    public function __toString(): string
+    {
+        return $this->name ?? sprintf('TablePackage#%d', $this->id);
+    }
+
     /**
      * @return Collection<int, Dealership>
      */

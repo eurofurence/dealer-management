@@ -13,6 +13,9 @@ use Doctrine\ORM\Mapping as ORM;
  *
  * One Dealership consists of one MAIN DealerApplication and zero or more SHARE DealerApplications.
  * It can also have zero or more AssistantApplications.
+ *
+ * TODO: Assert for admin that main cannot be a share and that main should be filled?
+ * TODO: Add Name Override and adjust getName?
  */
 #[ORM\Entity(repositoryClass: DealershipRepository::class)]
 class Dealership
@@ -78,6 +81,30 @@ class Dealership
         $this->shareDealers = new ArrayCollection();
         $this->assistants = new ArrayCollection();
         $this->dealershipInvitations = new ArrayCollection();
+    }
+
+    /**
+     * Derive the Dealership's display name by the names of the dealers.
+     *
+     * @return string The Dealership's display name.
+     */
+    public function getName(): string
+    {
+        $names = [$this->mainDealer?->getName()];
+        foreach ($this->shareDealers as $shareDealer) {
+            $names[] = $shareDealer->getName();
+        }
+        $names = array_filter($names);
+
+        return count($names) > 0 ? implode(' & ', $names) : sprintf('Unnamed(%d)', $this->id);
+    }
+
+    /**
+     * @return string Verbose display of Dealership, mainly for admin.
+     */
+    public function __toString(): string
+    {
+        return sprintf('%s (#%d)', $this->getName(), $this->getId());
     }
 
     public function getId(): ?int
