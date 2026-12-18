@@ -38,6 +38,7 @@ class Dealer
      * @var Dealership|null The dealership where this application is a SHARE.
      */
     #[ORM\ManyToOne(inversedBy: 'shareDealers')]
+    #[Assert\Expression('!this.getMainOfDealership() or !this.getShareDealership()', message: 'dealer.only_main_or_share')]
     private ?Dealership $shareOfDealership = null;
 
     /**

@@ -9,3 +9,7 @@ dealer:
             You can not fill out more than {{ limit }} websites.
     tos_agreed:
         required: You must agree to the terms of service.
+    only_main_or_share: A Dealer can be either a main or share of a Dealership, not both.
+
+dealership:
+    main_can_not_also_be_share: The Main Dealer cannot also be a Share Dealer.

@@ -7,6 +7,7 @@ use App\Repository\DealershipRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Information about a (solo or joint) dealership.
@@ -35,6 +36,9 @@ class Dealership
      * @var Collection<int, Dealer> The share dealers, if any.
      */
     #[ORM\OneToMany(targetEntity: Dealer::class, mappedBy: 'shareOfDealership')]
+    #[Assert\All([
+        new Assert\NotEqualTo(propertyPath: 'mainDealer', message: 'dealership.main_can_not_also_be_share'),
+    ])]
     private Collection $shareDealers;
 
     /**
